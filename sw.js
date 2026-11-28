@@ -2,23 +2,24 @@
 // Margo's Study Hub offline support: caches the hub shell and every subject listed in subjects.json.
 // Bump V when you change root shell files or switcher.js. Content files (json, md, js, html)
 // are fetched fresh when online and served from cache when offline.
-const V = "margo-hub-dec4bb7b";
+const V = "margo-hub-0faf71dc";
 const SHELL = [
   "./", "./index.html", "./switcher.js", "./manifest.webmanifest",
   "./lib/firebase-config.js", "./lib/firebase-sync.js", "./lib/cat.js", "./lib/stats.js", "./lib/focus.js",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   /* HUB:BEGIN */
   "./stats/", "./stats/index.html", "./stats/app.js", "./stats/lib/apply.js",
-  "./stats/lib/cat.js", "./stats/lib/firebase-config.js", "./stats/lib/firebase-sync.js", "./stats/lib/formulas.js",
-  "./stats/lib/lecture-lib.js", "./stats/lib/path.js", "./stats/lib/stats.js", "./stats/courses/stats/course.json",
+  "./stats/lib/cat.js", "./stats/lib/firebase-config.js", "./stats/lib/firebase-sync.js", "./stats/lib/focus.js",
+  "./stats/lib/formulas.js", "./stats/lib/lecture-lib.js", "./stats/lib/path.js", "./stats/lib/stats.js",
+  "./stats/courses/stats/course.json",
   "./micro/", "./micro/index.html", "./micro/app.js", "./micro/lib/apply.js",
-  "./micro/lib/cat.js", "./micro/lib/firebase-config.js", "./micro/lib/firebase-sync.js", "./micro/lib/formulas.js",
-  "./micro/lib/graphs.js", "./micro/lib/lecture-lib.js", "./micro/lib/path.js", "./micro/lib/stats.js",
-  "./micro/courses/micro/course.json",
+  "./micro/lib/cat.js", "./micro/lib/firebase-config.js", "./micro/lib/firebase-sync.js", "./micro/lib/focus.js",
+  "./micro/lib/formulas.js", "./micro/lib/graphs.js", "./micro/lib/lecture-lib.js", "./micro/lib/path.js",
+  "./micro/lib/stats.js", "./micro/courses/micro/course.json",
   "./opman/", "./opman/index.html", "./opman/app.js", "./opman/lib/apply.js",
-  "./opman/lib/cat.js", "./opman/lib/firebase-config.js", "./opman/lib/firebase-sync.js", "./opman/lib/formulas.js",
-  "./opman/lib/lecture-lib.js", "./opman/lib/opman.js", "./opman/lib/path.js", "./opman/lib/stats.js",
-  "./opman/courses/opman/course.json"
+  "./opman/lib/cat.js", "./opman/lib/firebase-config.js", "./opman/lib/firebase-sync.js", "./opman/lib/focus.js",
+  "./opman/lib/formulas.js", "./opman/lib/lecture-lib.js", "./opman/lib/opman.js", "./opman/lib/path.js",
+  "./opman/lib/stats.js", "./opman/courses/opman/course.json"
   /* HUB:END */
 ];
 
