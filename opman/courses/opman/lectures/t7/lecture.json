@@ -438,5 +438,24 @@
    2,
    "The strongest material, almost transparent, is {graphene|terahertz|steel|silicon}."
   ]
- ]
+ ],
+  "explain": {
+    "2012": "The year Germany introduced the Industry 4.0 concept.",
+    "1784 steam": "First revolution: steam power started moving machines.",
+    "1870 electricity": "Second revolution: stable electric power for machines.",
+    "1969 electronics": "Third revolution: microchips, computers and automation.",
+    "Industry 4.0 connectivity": "Fourth revolution: machines and objects connected through the internet.",
+    "17 technologies": "The number of Industry 4.0 technologies you are expected to know.",
+    "explain": "First part of the test answer: say what the technology does.",
+    "one example": "Second part of the answer: show it used in a factory.",
+    "1st": "The first industrial revolution, 1784 in the UK, driven by steam.",
+    "steam": "Boiling water to create the power that moves machines.",
+    "2nd": "The second industrial revolution, 1870, brought by electricity.",
+    "electricity": "Power you simply plug a machine into.",
+    "3rd": "The third industrial revolution, 1969, brought by electronics.",
+    "electronics": "The first microchip, leading to computers and automation.",
+    "4th": "The fourth revolution, 2012 in Germany.",
+    "connectivity": "The Internet of Things in industry links machines and objects together.",
+    "Learn them in pairs": "Compare similar technologies side by side so you do not confuse them."
+  }
 }

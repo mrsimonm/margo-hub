@@ -409,5 +409,28 @@
     ]
    ]
   ]
- ]
+ ],
+  "explain": {
+    "value": "What the customer gets and cares about, which lean aims to increase.",
+    "waste": "Anything that uses resources without adding value for the customer.",
+    "continuous improvement": "Keep making small improvements all the time.",
+    "variability": "Differences from one output to the next, which Six Sigma aims to reduce.",
+    "TOC": "Theory of Constraints: improve the system by managing its bottleneck in five steps.",
+    "exploit": "Step two: get the very most out of the bottleneck.",
+    "Pull": "Work is started by real demand, not pushed ahead.",
+    "JIT": "Make only what is needed, when needed, in the amount needed.",
+    "JIS": "Parts arrive in the exact order the assembly line needs them.",
+    "1P Long-term philosophy": "The first Toyota section: decide for the long term, even at short-term cost.",
+    "2P The right process will produce the right results": "The second section: principles about designing flow, quality and standard work.",
+    "3P Develop your people and partners": "The third section: grow leaders, teams and suppliers.",
+    "4P Continuously solve root problems": "The fourth section: see problems yourself, decide carefully and keep learning.",
+    "ABC": "Sorts stock by value: high, medium or low.",
+    "XYZ": "Sorts stock by how regularly it is used, from regular to erratic.",
+    "11 core competences": "The list of skill areas that make up facility management.",
+    "TPM, Total Productive Maintenance": "A maintenance approach involving everyone to keep equipment working without losses.",
+    "Total": "Everyone takes part, from top management to workers.",
+    "Productive": "Maintenance is done without stopping production.",
+    "Maintenance": "Keeping the equipment in good working condition so it does not fail.",
+    "no product defects, no unplanned downtime, no accidents": "TPM's three zero targets for quality, uptime and safety."
+  }
 }

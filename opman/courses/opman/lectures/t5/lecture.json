@@ -357,5 +357,25 @@
     ]
    ]
   ]
- ]
+ ],
+  "explain": {
+    "market": "Buy it on the open market when the item is not very specialised.",
+    "TC = FC + VC · Q": "Total cost equals fixed cost plus variable cost per unit times quantity.",
+    "jump": "When capacity runs out, the cheapest option can suddenly change.",
+    "Quality function deployment": "The house of quality: turns what customers want into measurable technical features.",
+    "CAD and CAM": "Software for designing a product and for controlling its manufacture.",
+    "3D printing": "Additive manufacturing: building a part by adding material, one process technology option.",
+    "Think of it like this": "A CNC versus 3D printer example: pick technology by what the operation needs.",
+    "Service and CRM": "Knowing your customer: CRM means learning and keeping their needs, for long-run profit.",
+    "uncertainty": "How hard it is to get the item on the market.",
+    "Low asset specificity": "The item is fairly standard, so a market transaction is enough either way.",
+    "High asset specificity": "The item is specialised: use a contract, or integrate if uncertainty is high.",
+    "upstream": "Integration towards your suppliers and raw materials.",
+    "downstream": "Integration towards the customer: your own logistics and sales.",
+    "Q = (FC_B − FC_A) / (VC_A − VC_B)": "The quantity where options A and B cost the same.",
+    "Two CNCs": "Seminar example comparing two machines; they break even at 30 000 units.",
+    "30 000": "The quantity where the two CNC options cost the same.",
+    "Three suppliers": "Seminar example comparing three suppliers over different quantity ranges.",
+    "Practice Test 2, exercise 3": "A practice example: B is cheapest up to 7 600 units, then C."
+  }
 }

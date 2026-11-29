@@ -476,5 +476,38 @@
     ]
    ]
   ]
- ]
+ ],
+  "explain": {
+    "Dependent": "Demand that follows from your own plan, like tyres per car.",
+    "independent": "Demand from outside customers that has to be forecast.",
+    "make-to-stock, assemble-to-order, make-to-order, engineer-to-order": "The four strategies for how far you produce before the customer orders.",
+    "longest operation": "In parallel work, begin the calculation from the slowest step.",
+    "Time horizon": "How far ahead you plan, which differs between industries.",
+    "forecasts": "Predicts future demand because it is not known yet.",
+    "Finite": "Loading with a limit: once full, no more goes in.",
+    "infinite": "Loading with no limit on what comes in.",
+    "DD": "Rule: the job with the earliest due date goes first.",
+    "LIFO": "Rule: the job that arrived last is done first.",
+    "FIFO": "Rule: jobs are done in the order they arrived.",
+    "Process time (days)": "How many days each job takes to do.",
+    "Due date": "The day by which each job should be finished.",
+    "E D B A C": "The shortest-first job order for the Steve Smith example.",
+    "7.6": "The lowest average time in process, in days, achieved by SOT.",
+    "Monitoring": "Watching the process while it runs, so you can still change things.",
+    "Controlling": "Checking the result after the work is done.",
+    "what, why, who, where, when, how": "The six questions that define how a control is done.",
+    "Push": "Work is pushed forward, so watch for piles building up at stations.",
+    "Pull": "Stations take what they need, so check each has just enough waiting.",
+    "cycles": "The number of times each operation must run to cover the order.",
+    "up": "Round a part-filled cycle to a full one.",
+    "Gradual": "The whole order finishes one operation before moving to the next.",
+    "Parallel": "Units move to the next operation after each cycle, so operations overlap.",
+    "which operation is the longest": "The first step: find the slowest operation in the line.",
+    "head": "The time before the longest operation can start, including earlier setups.",
+    "tail": "The time still needed after the longest operation finishes.",
+    "Base data": "Seminar lead times with the original data for 20 units.",
+    "Operation 1 becomes fast": "Lead times when operation 1 is made quicker.",
+    "Operation 2 becomes the bottleneck": "Lead times when operation 2 becomes the slowest step.",
+    "draw": "Sketch the timeline to scale to see how operations overlap."
+  }
 }
