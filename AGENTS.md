@@ -14,7 +14,7 @@ Subjects here: `stats`, `micro`, `opman`. Each lives in its own repo at `~/Proje
 
 ## Key Files
 - `hub.json` — this hub's own values for the shell: `id`, `name`, `short`, `prefix` (`margoHub`), `description`, `tagline`, `school`, `colors`, `firebaseProject`. **Never change `prefix`**: every saved progress, Study Cat and stats key (`margoHub.*`) depends on it.
-- `subjects.json` — every subject (`id`, `name`, `short`, `icon`, `code`, `sub`, `desc`, `note`, `color`, `key`, `src`, `course`; optional `hubDoc`, `examKey`, `catalogStatic`, `extraShell`, see hub-kit `GUIDE.md` section 7).
+- `subjects.json` — every subject (`id`, `name`, `short`, `code`, `sub`, `desc`, `note`, `color`, `key`, `src`, `course`; optional `hubDoc`, `examKey`, `catalogStatic`, `extraShell`, see hub-kit `GUIDE.md` section 7).
 - Files starting with *"Generated from hub-kit/shell, edit there"* (`index.html`, `switcher.js`, `sw.js`, `lib/*.js`, `tools/hub.js`, `tools/validate.js`, `firestore.rules`, …) — **don't edit them here**; the next build overwrites them. Edit `~/Projects/hub-kit/shell/` instead.
 - `tools/hub.js` — `sync`, `add <id>`, `remove <id>`, `check`. Fills the `HUB:BEGIN` … `HUB:END` lists (picker tiles, switcher, Study Cat, stats catalogue, offline cache + version, validator list) from `subjects.json`, then validates.
 - `~/Projects/<id>-hub/slides/text/*.txt` — plain text of every slide deck / PDF. Read these instead of raw PDFs.
@@ -39,7 +39,7 @@ Check both hubs locally, then commit hub-kit and each hub, and push all of them.
 node tools/hub.js add <id>      # id matches ^[a-z]{2,12}$, not "cat" or "analytics"
 node tools/hub.js remove <id>
 ```
-Refine `icon`, `color`, `short`, `desc`, `note` in `subjects.json` and re-run `node tools/hub.js sync`. Firestore rules already allow any such id.
+Refine `color`, `short`, `desc`, `note` in `subjects.json` and re-run `node tools/hub.js sync`. Firestore rules already allow any such id.
 
 ### New family hub
 New folder with `hub.json` + `subjects.json`, add it to `~/Projects/hub-kit/hubs.json`, run `node ~/Projects/hub-kit/tools/build.js all`.

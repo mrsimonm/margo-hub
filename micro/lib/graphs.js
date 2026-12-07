@@ -136,7 +136,7 @@
       html += row("Economic profit = TR − TC", fmt(pi, 0), pi >= 0 ? "ok" : "no");
       html += row("min AVC (shut-down price)", "15", "sm");
       html += row("min AC (break-even price)", fmt(m.v, 1), "sm");
-      if (Math.abs(P - 15) < 0.5) html += status("no", "<span>⚠ Shut-down point.</span> P = min AVC: TR only covers VC, the loss equals FC whether it produces or not.");
+      if (Math.abs(P - 15) < 0.5) html += status("no", "<span>Shut-down point.</span> P = min AVC: TR only covers VC, the loss equals FC whether it produces or not.");
       else if (shut) html += status("no", "<span>Shut down (Q = 0).</span> P &lt; AVC: producing would add more cost than revenue. Loss = FC = " + fmt(S.FC, 0) + ".");
       else if (Math.abs(P - m.v) < 0.5) html += status("ok", "<span>Break-even point.</span> P = min AC, TR = TC: economic profit 0 = <i>normal profit</i>. This is where firms end up in the long run.");
       else if (pi >= 0) html += status("ok", "<span>Economic profit.</span> P &gt; AC. In the long run new firms enter and the price falls towards min AC.");
@@ -437,8 +437,8 @@
         h += "</li>";
       });
       h += "</ol>";
-      if (st.i >= p.steps.length) h += '<div class="mg-st ok"><span>All steps done! 🎉</span> Same type with new numbers? Repeat until it feels boring: then it is in your head.</div>';
-      h += '<div class="row" style="margin-top:8px"><button type="button" class="btn ' + (st.i >= p.steps.length ? "" : "sec") + '" data-new>🎲 New numbers</button><span class="dr-cnt">Solved so far: ' + (DONE[st.kind] || 0) + "</span></div>";
+      if (st.i >= p.steps.length) h += '<div class="mg-st ok"><span>All steps done!</span> Same type with new numbers? Repeat until it feels boring: then it is in your head.</div>';
+      h += '<div class="row" style="margin-top:8px"><button type="button" class="btn ' + (st.i >= p.steps.length ? "" : "sec") + '" data-new>New numbers</button><span class="dr-cnt">Solved so far: ' + (DONE[st.kind] || 0) + "</span></div>";
       box.innerHTML = h;
       var inp = box.querySelector(".dr-in"); if (inp && st.focus) inp.focus({ preventScroll: true });
     }

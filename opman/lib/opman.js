@@ -411,8 +411,8 @@
         h += "</li>";
       });
       h += "</ol>";
-      if (st.i >= p.steps.length) h += '<div class="mg-st ok"><span>All steps done! 🎉</span> Same type with new numbers? Repeat until it feels boring: then it is in your head.</div>';
-      h += '<div class="row" style="margin-top:8px"><button type="button" class="btn ' + (st.i >= p.steps.length ? "" : "sec") + '" data-new>🎲 New numbers</button><span class="dr-cnt">Solved so far: ' + (DONE[st.kind] || 0) + "</span></div>";
+      if (st.i >= p.steps.length) h += '<div class="mg-st ok"><span>All steps done!</span> Same type with new numbers? Repeat until it feels boring: then it is in your head.</div>';
+      h += '<div class="row" style="margin-top:8px"><button type="button" class="btn ' + (st.i >= p.steps.length ? "" : "sec") + '" data-new>New numbers</button><span class="dr-cnt">Solved so far: ' + (DONE[st.kind] || 0) + "</span></div>";
       box.innerHTML = h;
       var inp = box.querySelector(".dr-in"); if (inp && st.focus) inp.focus({ preventScroll: true });
     }
@@ -470,7 +470,7 @@
       }).join("") : '<p class="mg-note">No bars yet. Add a 12 m or 6 m bar.</p>') + "</div>";
       h += '<div class="row" style="gap:8px;margin:8px 0;flex-wrap:wrap"><button type="button" class="btn sec" data-add="1200">＋ 12 m bar</button><button type="button" class="btn sec" data-add="600">＋ 6 m bar</button><button type="button" class="ghost" data-clean>Remove empty bars</button><button type="button" class="ghost" data-reset>Start over</button></div>';
       h += '<div class="om-stats"><span>Bought <b>' + fmt(bought / 100) + ' m</b></span><span>Used <b>' + fmt(need / 100) + ' m</b></span><span>CMU <b>' + (bought ? fmt(need / bought * 100) + " %" : "–") + '</b></span><span>Still to place <b>' + (leftL + leftS) + "</b></span></div>";
-      h += '<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn" data-check>Check my plan</button><button type="button" class="ghost" data-best>Show a best plan</button><button type="button" class="ghost" data-rand>🎲 New task</button></div>';
+      h += '<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn" data-check>Check my plan</button><button type="button" class="ghost" data-best>Show a best plan</button><button type="button" class="ghost" data-rand>New task</button></div>';
       if (st.msg) h += st.msg;
       box.innerHTML = h;
     }
@@ -499,7 +499,7 @@
         if (leftAll) st.msg = '<div class="mg-st no"><span>Not finished:</span> ' + leftAll + " piece(s) still to place.</div>";
         else if (bought > st.best.len) st.msg = '<div class="mg-st no"><span>It works, but you buy too much.</span> You buy ' + fmt(bought / 100) + " m (CMU " + fmt(needAll / bought * 100) + " %). The best is " + fmt(st.best.len / 100) + " m (CMU " + fmt(needAll / st.best.len * 100) + " %). Tip: use the 12 m bars as much as possible first.</div>";
         else if (big < st.best.big) st.msg = '<div class="mg-st teach"><span>Same CMU as the best, but…</span> your leftovers are small pieces (largest ' + fmt(big / 100) + " m). The teacher only gives the points for the plan with the <b>bigger leftovers</b> (here up to " + fmt(st.best.big / 100) + " m), because big pieces are easier to sell or reuse.</div>";
-        else { st.msg = '<div class="mg-st ok"><span>Perfect! 🎉</span> CMU ' + fmt(needAll / bought * 100) + " %, the best possible, with big leftovers.</div>"; xp(10, "bars"); bump("bars-puzzle"); }
+        else { st.msg = '<div class="mg-st ok"><span>Perfect!</span> CMU ' + fmt(needAll / bought * 100) + " %, the best possible, with big leftovers.</div>"; xp(10, "bars"); bump("bars-puzzle"); }
         draw();
       }
     });
@@ -527,7 +527,7 @@
     function draw() {
       var R = leadTimes(st.ops, st.N, st.units === "1"), o = R.o, total = ans(R);
       var h = head("Interactive timeline", "Gradual, parallel and DBR");
-      h += '<div class="mg-ctl">' + seg("pre", Object.keys(SEQ_PRESETS).map(function (k) { return [k, SEQ_PRESETS[k].label]; }).concat([["rand", "🎲 Random"]]), st.pre) + "</div>";
+      h += '<div class="mg-ctl">' + seg("pre", Object.keys(SEQ_PRESETS).map(function (k) { return [k, SEQ_PRESETS[k].label]; }).concat([["rand", "Random"]]), st.pre) + "</div>";
       h += '<p class="mg-help"><b>' + esc(st.title) + "</b></p>";
       h += "<div class='tw'><table class='mg-t'><tbody><tr><th>Op</th><th>time</th><th>setup</th><th>P</th><th>S</th><th>units/cycle</th><th>cycles</th><th>setup + cycles·time</th></tr>" + o.map(function (x, i) { return "<tr" + (i === R.L && st.mode !== "grad" && st.shown ? " class='on'" : "") + "><td>" + esc(x.n) + "</td><td>" + x.t + "</td><td>" + x.tb + "</td><td>" + x.P + "</td><td>" + x.S + "</td><td>" + x.cap + "</td><td>" + x.c + "</td><td>" + x.tb + " + " + x.c + "·" + x.t + " = " + x.len + "</td></tr>"; }).join("") + "</tbody></table></div>";
       h += '<div class="mg-ctl">' + seg("mode", [["grad", "Gradual"], ["par", "Parallel"], ["dbr", "DBR"]], st.mode) + seg("units", [["1", "Setup needs units"], ["0", "Setup without units"]], st.units) + "</div>";
@@ -675,7 +675,7 @@
         h += "<div class='tw'><table class='mg-t'><tbody><tr><th>Rule</th><th>Order</th><th>Total time</th><th>Average time</th><th>Total lateness</th><th>Average lateness</th></tr>" + doneK.map(function (r) { var x = st.done[r]; return "<tr><td>" + r + "</td><td>" + x.order + "</td><td>" + x.tot + "</td><td>" + fmt(x.tot / 5) + "</td><td>" + x.late + "</td><td>" + fmt(x.late / 5) + "</td></tr>"; }).join("") + "</tbody></table></div>";
         if (doneK.length === 5) { var best = doneK.slice().sort(function (a, b) { return st.done[a].tot - st.done[b].tot || st.done[a].late - st.done[b].late; })[0]; h += '<div class="mg-st ok"><span>All five done.</span> The best rule here is <b>' + best + "</b>: the lowest average time in process" + (doneK.filter(function (r) { return st.done[r].tot === st.done[best].tot; }).length > 1 ? " (a tie, so the lower average lateness decides)" : "") + ". Always compare both numbers, like Steve wants.</div>"; }
       }
-      h += '<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">' + Object.keys(RULE_PRESETS).map(function (k) { return '<button type="button" class="ghost" data-pre="' + k + '">' + esc(RULE_PRESETS[k].title.split(":")[0]) + "</button>"; }).join("") + '<button type="button" class="ghost" data-pre="">🎲 Random jobs</button></div>';
+      h += '<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">' + Object.keys(RULE_PRESETS).map(function (k) { return '<button type="button" class="ghost" data-pre="' + k + '">' + esc(RULE_PRESETS[k].title.split(":")[0]) + "</button>"; }).join("") + '<button type="button" class="ghost" data-pre="">Random jobs</button></div>';
       box.innerHTML = h;
     }
     box.addEventListener("click", function (e) {
@@ -781,7 +781,7 @@
       h += '<div class="om-groups">' + D.groups.map(function (g, gi) { return '<div class="om-grp' + (st.sel != null ? " ready" : "") + '" data-grp="' + gi + '"><b>' + esc(g) + "</b>" + st.items.filter(function (x) { return x.at === gi; }).map(function (x) { return '<button type="button" class="om-chip in' + (st.checked ? (x.g === gi ? " ok" : " no") : "") + '" data-back="' + x.i + '">' + esc(x.t) + "</button>"; }).join("") + "</div>"; }).join("") + "</div>";
       var left = st.items.filter(function (x) { return x.at < 0; }).length;
       h += '<div class="row" style="margin-top:8px;gap:8px"><button type="button" class="btn" data-check' + (left ? " disabled" : "") + '>Check</button><button type="button" class="ghost" data-again>Shuffle again</button></div>';
-      if (st.checked) { var bad = st.items.filter(function (x) { return x.at !== x.g; }); h += bad.length ? '<div class="mg-st no"><span>' + bad.length + " in the wrong group.</span> Tap a red card to send it back and try again.</div>" : '<div class="mg-st ok"><span>All correct! 🎉</span></div>'; }
+      if (st.checked) { var bad = st.items.filter(function (x) { return x.at !== x.g; }); h += bad.length ? '<div class="mg-st no"><span>' + bad.length + " in the wrong group.</span> Tap a red card to send it back and try again.</div>" : '<div class="mg-st ok"><span>All correct!</span></div>'; }
       box.innerHTML = h;
     }
     function put(i, g) { st.items.forEach(function (x) { if (x.i === i) x.at = g; }); st.sel = null; st.checked = false; draw(); }
@@ -817,7 +817,7 @@
       st.msg = "";
       if (st.seq.length === D.items.length) {
         var wrong = st.seq.filter(function (x, k) { return x !== k; }).length;
-        if (!wrong) { st.msg = '<div class="mg-st ok"><span>Perfect order! 🎉</span></div>'; xp(6, "order"); }
+        if (!wrong) { st.msg = '<div class="mg-st ok"><span>Perfect order!</span></div>'; xp(6, "order"); }
         else st.msg = '<div class="mg-st no"><span>' + wrong + " step(s) in the wrong place.</span> Take some back and try again.</div>";
       }
       draw();
@@ -854,7 +854,7 @@
       var T = L[st.i], ta = box.querySelector(".om-ta"); if (ta) st.txt = ta.value;
       if (e.target.closest("[data-chk]")) {
         var low = st.txt.toLowerCase(), hit = T.must.map(function (g) { return g.some(function (w) { return low.indexOf(w) >= 0; }); }), n = hit.filter(Boolean).length;
-        st.res = '<div class="mg-st ' + (n === hit.length ? "ok" : "no") + '"><span>' + n + " of " + hit.length + " key ideas.</span> " + (n === hit.length ? "All the key words are there. 🎉" : "Missing: " + T.must.filter(function (g, k) { return !hit[k]; }).map(function (g) { return "“" + esc(g[0]) + "…”"; }).join(", ")) + '</div><div class="mg-st teach"><span>Model answer:</span> ' + esc(T.model) + "</div>";
+        st.res = '<div class="mg-st ' + (n === hit.length ? "ok" : "no") + '"><span>' + n + " of " + hit.length + " key ideas.</span> " + (n === hit.length ? "All the key words are there." : "Missing: " + T.must.filter(function (g, k) { return !hit[k]; }).map(function (g) { return "“" + esc(g[0]) + "…”"; }).join(", ")) + '</div><div class="mg-st teach"><span>Model answer:</span> ' + esc(T.model) + "</div>";
         if (n === hit.length) xp(6, "explain");
       } else if (e.target.closest("[data-model]")) st.res = '<div class="mg-st teach"><span>Model answer:</span> ' + esc(T.model) + "</div>";
       else if (e.target.closest("[data-next]")) { st.i = (st.i + 1) % L.length; st.txt = ""; st.res = null; }
@@ -880,7 +880,7 @@
       if (window.GEO && GEO.topics) GEO.topics.filter(function (t) { return M.lect.indexOf(t.id) >= 0; }).forEach(function (t) { t.Q.forEach(function (q) { if (!q.x) qs.push(q); }); });
       qs = shuffle(qs).slice(0, M.nq).map(function (q) { return { q: q.q, o: shuffle(q.o.map(function (x, i) { return [x, i === 0]; })), e: q.e }; });
       st = { parts: parts, qs: qs, end: Date.now() + 90 * 60000, done: false };
-      var h = head("Mock test", M.title, "dr") + '<p class="om-timer">⏱ <b>90:00</b> left</p>';
+      var h = head("Mock test", M.title, "dr") + '<p class="om-timer"><b>90:00</b> left</p>';
       parts.forEach(function (p, pi) {
         h += '<div class="om-mpart"><h3>' + (pi + 1) + ". " + esc(p.name) + '</h3><div class="dr-task">' + p.text + "</div><ol>";
         p.steps.forEach(function (s, si) {
@@ -926,7 +926,7 @@
       });
       box.querySelectorAll("input").forEach(function (i) { i.disabled = true; });
       var pc = Math.round(got / all * 100), sb = box.querySelector("[data-submit]"); if (sb) sb.remove();
-      box.querySelector(".om-score").innerHTML = '<div class="mg-st ' + (pc >= 50 ? "ok" : "no") + '"><span>' + got + " of " + all + " right (" + pc + " %).</span> Read every ✗ explanation, then try a new mock: the numbers change each time.</div><button type=\"button\" class=\"btn sec\" data-again style=\"margin-top:8px\">🎲 New mock test</button>";
+      box.querySelector(".om-score").innerHTML = '<div class="mg-st ' + (pc >= 50 ? "ok" : "no") + '"><span>' + got + " of " + all + " right (" + pc + " %).</span> Read every ✗ explanation, then try a new mock: the numbers change each time.</div><button type=\"button\" class=\"btn sec\" data-again style=\"margin-top:8px\">New mock test</button>";
       xp(Math.round(got * 1.5), "mock"); bump("mock" + (box.getAttribute("data-test") || "1"));
     }
     box.addEventListener("click", function (e) {

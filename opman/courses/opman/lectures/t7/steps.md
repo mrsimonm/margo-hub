@@ -47,7 +47,7 @@ Advanced robotics (co-operate with humans) vs autonomous robots (no humans). Aug
 
 <div class="mg" data-g="sort" data-set="i40"></div>
 
-Then open the **🃏 17 technologies** tab: flip cards with the description and your team's example, plus Match pairs in Games.
+Then open the **17 technologies** tab: flip cards with the description and your team's example, plus Match pairs in Games.
 
 {{q:t7-ar}}
 {{q:t7-iot}}
