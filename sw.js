@@ -2,10 +2,11 @@
 // Margo's Study Hub offline support: caches the hub shell and every subject listed in subjects.json.
 // Bump V when you change root shell files or switcher.js. Content files (json, md, js, html)
 // are fetched fresh when online and served from cache when offline.
-const V = "margo-hub-a78d2005";
+const V = "margo-hub-1e9fe35b";
 const SHELL = [
   "./", "./index.html", "./switcher.js", "./manifest.webmanifest",
   "./lib/firebase-config.js", "./lib/firebase-sync.js", "./lib/cat.js", "./lib/stats.js", "./lib/focus.js",
+  "./lib/exp.js", "./lib/exp-look.css",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   /* HUB:BEGIN */
   "./stats/", "./stats/index.html", "./stats/app.js", "./stats/lib/apply.js",
